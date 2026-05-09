@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoboMunch: An artist Chatbot</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <span class="logo-robo">ROBO</span>
+                <span class="logo-munch">MUNCH</span>
+            </div>
+            <div class="avatar-container">
+                <img src="https://ui-avatars.com/api/?name=Edvard+Munch&background=random&color=fff&rounded=true" alt="Edvard Munch Avatar" class="avatar" id="bot-avatar">
+            </div>
+        </header>
+
+        <!-- Art Studio Section -->
+        <section class="section art-studio">
+            <h2 class="section-title">Art Studio</h2>
+            
+            <div class="image-output-box" id="image-output-box">
+                <!-- Image will be displayed here -->
+                <p class="placeholder-text">Generated image will appear here</p>
+                <img id="generated-image" src="" alt="Generated Art" style="display: none;">
+            </div>
+
+            <div class="input-container prompt-input-container">
+                <input type="text" id="prompt-input" class="input-field" placeholder="Type your prompt here.">
+                <button id="paint-button" class="action-btn paint-btn" title="Paint">
+                    🎨
+                </button>
+            </div>
+        </section>
+
+        <!-- Chat Studio Section -->
+        <section class="section chat-studio">
+            <h2 class="section-title">Chat Studio</h2>
+
+            <div class="chat-output-box" id="chat-output-box">
+                <!-- Chat messages will be appended here -->
+                <div class="message system-msg">Start a conversation with RoboMunch!</div>
+            </div>
+
+            <div class="input-container chat-input-container">
+                <button id="voice-button" class="action-btn voice-btn" title="Speak">
+                    🎙️
+                </button>
+                <input type="text" id="chat-input" class="input-field" placeholder="Type your message here.">
+                <button id="send-btn" class="action-btn send-btn" title="Send Message">
+                    🚀
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
