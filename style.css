@@ -18,7 +18,7 @@ body {
 .app-container {
     width: 400px;
     height: 850px;
-    background: linear-gradient(180deg, #3d2b24 0%, #b88a70 100%);
+    background: linear-gradient(180deg, #000000 0%, #b88a70 75%);
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.8);
     padding: 20px;
@@ -38,23 +38,32 @@ body {
 }
 
 .logo-container {
-    font-size: 1.8rem;
-    font-weight: bold;
+    font-family: 'Times New Roman', Times, serif;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;	
+    margin-left: 40px;
 }
 
 .logo-robo {
     color: #ffffff;
+    font-size: 2.3rem;
+    font-weight: normal;
 }
 
 .logo-munch {
-    color: #e6a845; /* Dark gold */
+    color: #f3a010; /* Resimdeki turuncu-altın tonu */
+    font-size: 1.4rem;
+    font-weight: normal;
+    letter-spacing: 1px;
 }
 
 .avatar {
-    width: 60px;
-    height: 60px;
+    width: 80px;
+    height: 80px;
+    margin-right: 20px;
     border-radius: 50%;
-    border: 2px solid #e6a845;
+    border: 1px solid #e6a845;
     object-fit: cover;
 }
 
@@ -103,7 +112,7 @@ body {
 .input-container {
     display: flex;
     align-items: center;
-    background: linear-gradient(180deg, #381f14 0%, #180903 100%);
+    background: linear-gradient(180deg, #5a1f07 0%, #180903 100%);
     border-radius: 25px;
     padding: 5px 10px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.5);
@@ -128,7 +137,7 @@ body {
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    border: none;
+    border: 1.5px solid rgba(255, 255, 255, 0.4); /* Açık renk kenarlık eklendi */
     background: #2a1610;
     color: white;
     cursor: pointer;
@@ -153,7 +162,7 @@ body {
 .chat-output-box {
     width: 100%;
     height: 200px;
-    background: linear-gradient(180deg, #381f14 0%, #180903 100%);
+    background: linear-gradient(180deg, #5a1f07 0%, #180903 100%);
     border-radius: 15px;
     padding: 15px;
     overflow-y: auto;
@@ -170,20 +179,24 @@ body {
 }
 
 .user-msg {
-    color: #ffffff;
+    color: #b49f7e;
+    font-family: comic sans ms, cursive, sans-serif;
     font-style: italic;
 }
 
 .user-msg b {
-    color: #ffffff;
+    font-family: comic sans ms, cursive, sans-serif;
+    color: #f2d6a9;
 }
 
 .bot-msg {
-    color: #d8c2b1;
+    font-family: comic sans ms, cursive, sans-serif;
+    color: #b49f7e;
 }
 
 .bot-msg b {
-    color: #e6a845;
+    font-family: comic sans ms, cursive, sans-serif;
+    color: #f2d6a9;
 }
 
 .system-msg {

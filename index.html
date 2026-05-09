@@ -15,7 +15,7 @@
                 <span class="logo-munch">MUNCH</span>
             </div>
             <div class="avatar-container">
-                <img src="https://ui-avatars.com/api/?name=Edvard+Munch&background=random&color=fff&rounded=true" alt="Edvard Munch Avatar" class="avatar" id="bot-avatar">
+                <img src="image 30.png" alt="Edvard Munch Avatar" class="avatar" id="bot-avatar">
             </div>
         </header>
 
@@ -32,7 +32,7 @@
             <div class="input-container prompt-input-container">
                 <input type="text" id="prompt-input" class="input-field" placeholder="Type your prompt here.">
                 <button id="paint-button" class="action-btn paint-btn" title="Paint">
-                    🎨
+                    <img src="image 31.png" alt="Paint Icon" style="width: 20px; height: 20px;">
                 </button>
             </div>
         </section>
@@ -46,14 +46,16 @@
                 <div class="message system-msg">Start a conversation with RoboMunch!</div>
             </div>
 
-            <div class="input-container chat-input-container">
-                <button id="voice-button" class="action-btn voice-btn" title="Speak">
-                    🎙️
+            <div class="chat-input-wrapper" style="display: flex; gap: 10px; align-items: center; width: 100%;">
+                <button id="voice-button" class="action-btn voice-btn" title="Speak" style="flex-shrink: 0; border: none; background: #1f110c;">
+                    <img src="mic.png" alt="Mic Icon" style="width: 22px; height: 22px;">
                 </button>
-                <input type="text" id="chat-input" class="input-field" placeholder="Type your message here.">
-                <button id="send-btn" class="action-btn send-btn" title="Send Message">
-                    🚀
-                </button>
+                <div class="input-container chat-input-container" style="flex: 1;">
+                    <input type="text" id="chat-input" class="input-field" placeholder="Type your message here.">
+                    <button id="send-btn" class="action-btn send-btn" title="Send Message">
+                        <img src="send.png" alt="Send Icon" style="width: 20px; height: 20px;">
+                    </button>
+                </div>
             </div>
         </section>
     </div>
