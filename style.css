@@ -133,6 +133,26 @@ body {
     color: #8c7365;
 }
 
+.prompt-input-container {
+    height: 110px;
+    align-items: flex-start;
+    padding: 15px;
+    position: relative;
+    border-radius: 20px;
+}
+
+.prompt-input-container .input-field {
+    padding: 0;
+    resize: none;
+    height: 100%;
+}
+
+.prompt-input-container .paint-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 15px;
+}
+
 .action-btn {
     width: 40px;
     height: 40px;
@@ -161,7 +181,7 @@ body {
 /* Chat Output */
 .chat-output-box {
     width: 100%;
-    height: 200px;
+    height: 180px;
     background: linear-gradient(180deg, #5a1f07 0%, #180903 100%);
     border-radius: 15px;
     padding: 15px;
