@@ -11,43 +11,84 @@ const imageOutputBox = document.getElementById("image-output-box");
 const generatedImage = document.getElementById("generated-image");
 const placeholderText = document.querySelector(".placeholder-text");
 
-// Web Speech API
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-let recognition;
+// Web Speech API is replaced with MediaRecorder + Whisper backend API
+let mediaRecorder;
+let audioChunks = [];
+let isRecording = false;
 
-if (typeof SpeechRecognition !== 'undefined') {
-    recognition = new SpeechRecognition();
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    recognition.lang = 'en-US';
+// Request permission ONCE when the app loads
+navigator.mediaDevices.getUserMedia({ audio: true })
+    .then(stream => {
+        mediaRecorder = new MediaRecorder(stream);
+        
+        mediaRecorder.ondataavailable = (event) => {
+            if (event.data.size > 0) {
+                audioChunks.push(event.data);
+            }
+        };
 
-    recognition.onresult = (event) => {
-        const transcript = event.results[0][0].transcript;
-        chatInput.value = transcript;
-        voiceBtn.style.background = "#2a1610"; // reset color
-    };
-
-    recognition.onerror = (event) => {
-        console.error("Speech recognition error", event.error);
-        voiceBtn.style.background = "#2a1610";
-    };
-
-    recognition.onend = () => {
-        voiceBtn.style.background = "#2a1610";
-    }
-} else {
-    console.warn("Speech recognition is not supported in this browser.");
-}
+        mediaRecorder.onstop = sendAudioToBackend;
+    })
+    .catch(err => {
+        console.error("Microphone access denied:", err);
+        alert("Please grant microphone permissions in your browser.");
+    });
 
 // Event Listeners
 voiceBtn.addEventListener("click", () => {
-    if (recognition) {
-        recognition.start();
-        voiceBtn.style.background = "#e6a845"; // highlight
+    if (!mediaRecorder) {
+        alert("Microphone is not initialized.");
+        return;
+    }
+
+    if (isRecording) {
+        // Stop recording
+        mediaRecorder.stop();
+        voiceBtn.style.background = "#1f110c"; // reset color
+        isRecording = false;
+        chatInput.value = "Transcribing...";
+        chatInput.disabled = true;
     } else {
-        alert("Your browser does not support Speech Recognition.");
+        // Start recording
+        audioChunks = [];
+        mediaRecorder.start();
+        voiceBtn.style.background = "#e6a845"; // highlight while recording
+        isRecording = true;
+        chatInput.value = "Listening... Click mic again to stop.";
     }
 });
+
+async function sendAudioToBackend() {
+    const audioBlob = new Blob(audioChunks, { type: "audio/webm" });
+    
+    const reader = new FileReader();
+    reader.readAsDataURL(audioBlob);
+    reader.onloadend = async () => {
+        const base64Audio = reader.result.split(',')[1];
+        
+        try {
+            const res = await fetch(`${backendUrl}/transcribe`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ audio_b64: base64Audio })
+            });
+
+            if (res.ok) {
+                const data = await res.json();
+                chatInput.value = data.text;
+            } else {
+                chatInput.value = "";
+                alert("Error transcribing audio.");
+            }
+        } catch (err) {
+            console.error(err);
+            chatInput.value = "";
+            alert("Error connecting to backend for transcription.");
+        } finally {
+            chatInput.disabled = false;
+        }
+    };
+}
 
 sendBtn.addEventListener("click", sendMessage);
 chatInput.addEventListener("keypress", (e) => {
